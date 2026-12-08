@@ -1,0 +1,65 @@
+/* VOICE   everyday, calm and personal: a diary, not a startup pitch
+   IDEA    the "Fio da vida": the app's own lanes of a life, years running left to right
+   PICTURE a full-width band of layered lanes (biografia, estudo, trabalho, viagem, filme, show)
+   COLOUR  papel #FAF7F2 ground, tinta #1B1F3B ink, indigo #3F51B5; dots blue, red, purple as the layer colours
+   TYPE    Inter Tight 700 for titles (close to the wordmark), Inter for text
+   LAYOUT  title across the top, lanes full width beneath; phones and text side by side below; stack under 600px */
+
+:root{color-scheme:light dark;
+--bg:light-dark(#FAF7F2,#121426);
+--ink:light-dark(#1B1F3B,#ECEAF4);
+--soft:light-dark(#4A4F6E,#B5B8CF);
+--ind:light-dark(#3F51B5,#A9B2FF);
+--line:light-dark(#E2DDD3,#2B2E4A);
+--card:light-dark(#FFFFFF,#1B1E36);
+--bio:#1E88E5;--fil:#E53935;--sho:#8E24AA;--est:#00897B;--tra:#6D4C41;--via:#F4511E}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%}
+[hidden]{display:none!important}
+a{color:var(--ind)}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,60px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:20px;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+
+/* navegação */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 22px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin-right:auto}
+.marca svg{width:34px;height:34px}
+.marca b{color:var(--ind)}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+.nav nav a:hover{background:var(--line)}
+.nav nav a.cta{background:var(--ink);color:var(--bg);font-weight:600}
+a:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
+
+/* botões */
+.btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:14px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.sec{color:var(--ink)}
+.btn svg{width:22px;height:22px}
+.nota{font-size:14px;color:var(--soft)}
+
+/* rodapé */
+footer{border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+footer a{color:var(--ink)}
+footer .marca{font-size:18px}
+footer .marca svg{width:26px;height:26px}
+
+/* página de texto (política) */
+.doc{max-width:720px;margin:0 auto}
+.doc h1{font-size:clamp(32px,4.6vw,46px);margin-bottom:12px}
+.doc h2{font-size:24px;margin:40px 0 10px}
+.doc p,.doc ul{margin:0 0 14px}
+.doc li{margin-bottom:6px}
+.resumo{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ind);border-radius:14px;padding:18px 20px;margin:24px 0 8px}

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpellYou: linha do tempo da vida</title>
+<meta name="claude:search" content="Site de apresentação do aplicativo SpellYou para Android, que registra a vida pessoal numa linha do tempo em camadas coloridas. Mostra os recursos, telas do app com dados de exemplo, o aviso de que a versão atual é só para Android, a seção de privacidade, perguntas frequentes e uma área de doação por Pix. Parece uma landing page de app com faixas horizontais de anos.">
+<meta name="description" content="SpellYou: registre a sua vida em camadas, com fotos, vídeos e áudios, numa linha do tempo. Tudo fica só no seu aparelho. Disponível para Android.">
+<meta property="og:title" content="SpellYou: a sua vida numa linha do tempo">
+<meta property="og:description" content="Registre a sua vida em camadas, com fotos, vídeos e áudios. Sem conta, sem anúncios, tudo no seu aparelho.">
+<meta property="og:image" content="img/icone-512.png">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+/* página inicial */
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.hero .lead{font-size:clamp(18px,1.6vw,20px);color:var(--soft);max-width:34em}
+.hero .top>div:last-child{display:grid;gap:18px}
+.android{display:inline-flex;align-items:center;gap:8px;background:light-dark(#E6F4EA,#183326);color:light-dark(#1B5E20,#A5D6A7);font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px;width:max-content;max-width:100%}
+.android svg{width:20px;height:20px;flex:none}
+
+/* faixas (a figura principal) */
+.faixas{margin-top:clamp(28px,4vw,48px);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 10px;box-shadow:0 1px 0 var(--line)}
+.fx-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-bottom:10px}
+.fx-head b{color:var(--ink);font-weight:600}
+.lane{display:grid;grid-template-columns:118px minmax(0,1fr);border-top:1px solid var(--line)}
+.lane .nm{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:0 10px 0 0}
+.lane .nm svg{width:18px;height:18px;flex:none}
+.trk{position:relative;height:46px}
+.trk .bar{position:absolute;top:11px;height:24px;border-radius:12px;color:#fff;font-size:13px;line-height:24px;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trk .pt{position:absolute;top:16px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--card)}
+.trk .hoje{position:absolute;top:0;bottom:0;width:2px;background:#E53935;opacity:.8}
+.axis{display:grid;grid-template-columns:118px minmax(0,1fr);border-top:1px solid var(--line)}
+.axis .ticks{position:relative;height:30px;font-size:13px;color:var(--soft)}
+.axis .ticks span{position:absolute;top:6px;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.amostra{font-size:13px;color:var(--soft);margin:10px 2px 0}
+
+/* recursos */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:36px}
+.rec svg{width:40px;height:40px;padding:8px;border-radius:12px;color:#fff;margin-bottom:14px}
+.rec h3{margin-bottom:6px}
+.rec p{color:var(--soft);font-size:16px}
+
+/* telas */
+.telas{background:light-dark(#EEEAF8,#181A33)}
+.telas .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:center}
+.telas ul{padding-left:20px;margin:18px 0 0;color:var(--soft)}
+.telas li{margin-bottom:8px}
+.phones{display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
+.phone{width:260px;border:10px solid #1B1F3B;border-radius:34px;background:#FAF7F2;color:#1B1F3B;overflow:hidden;box-shadow:0 18px 30px -18px rgba(27,31,59,.5);font-size:12px;line-height:1.35}
+.phone .sb{display:flex;justify-content:space-between;padding:6px 14px 0;font-size:11px;font-weight:600}
+.phone .ab{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-size:18px;font-weight:500}
+.chips{display:flex;gap:6px;padding:0 12px 8px;overflow:hidden}
+.chip{flex:none;border:1.5px solid;border-radius:8px;padding:3px 8px;font-size:10.5px;font-weight:500}
+.yr{font-weight:700;color:#4A5291;font-size:15px;padding:6px 14px 2px}
+.ev{display:grid;grid-template-columns:14px minmax(0,1fr);gap:8px;padding:2px 12px 6px 14px}
+.ev i{display:block;width:8px;height:8px;border-radius:50%;margin:12px auto 0}
+.ev i.per{width:7px;height:20px;border-radius:4px}
+.ev div{background:#fff;border:1px solid #DCDDEB;border-radius:10px;padding:7px 9px}
+.ev small{display:flex;justify-content:space-between;gap:6px;color:#555a78;font-size:10px}
+.ev small em{font-style:normal;font-weight:700;font-size:9px}
+.det{padding:4px 14px 16px}
+.det .tag{display:inline-block;color:#fff;border-radius:6px;padding:2px 8px;font-size:10px;font-weight:700;margin-bottom:6px}
+.det h4{font-size:17px;margin:0 0 2px;line-height:1.2}
+.det .dt{color:#555a78;font-size:11px;margin-bottom:10px}
+.fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 0}
+.fotos span{aspect-ratio:1;border-radius:6px}
+.audio{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #DCDDEB;border-radius:20px;padding:6px 10px}
+.audio b{width:22px;height:22px;border-radius:50%;background:#3F51B5;flex:none;position:relative}
+.audio b::after{content:"";position:absolute;left:8px;top:6px;border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.wave{display:flex;gap:2px;align-items:center;flex:1;height:18px}
+.wave i{flex:1;background:#9FA8DA;border-radius:1px}
+
+/* planilha */
+.plan .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.plan p{color:var(--soft);margin-top:14px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;font:14px/1.7 ui-monospace,Consolas,monospace;margin:0;overflow-x:auto}
+pre .h{color:var(--ind);font-weight:600}
+
+/* privacidade */
+.priv{background:#1B1F3B;color:#F1F0F7}
+.priv .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:start}
+.priv p{color:#C9CBE0;margin-top:14px}
+.priv a{color:#C5CAFF}
+.ok{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ok div{border:1px solid #363B66;border-radius:14px;padding:16px}
+.ok b{display:block;font-size:17px;margin-bottom:4px;color:#fff}
+.ok span{color:#C9CBE0;font-size:15px}
+
+/* doação */
+.doar .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.doar p{color:var(--soft);margin-top:14px}
+.pix{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+#qr{width:180px;height:180px;background:#fff;border-radius:12px;padding:10px;display:grid;place-items:center}
+#qr img,#qr canvas{width:160px!important;height:160px!important}
+.pix h3{margin-bottom:6px}
+.pix .chave{font:14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:var(--soft);margin:6px 0 14px}
+button.btn{cursor:pointer;font-family:inherit;background:var(--ink);color:var(--bg)}
+#pix-vazio{color:var(--soft);font-size:15px}
+
+/* faq */
+.faq details{max-width:860px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;padding:14px 0;min-height:44px;list-style-position:outside}
+details p{color:var(--soft);padding:0 0 16px}
+
+/* chamada final */
+.final{background:var(--ind);color:#fff;text-align:left}
+:root .final{--ink:#fff;--bg:#1B1F3B}
+.final .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:center}
+.final p{color:#E3E6FF;margin-top:10px}
+
+@media(max-width:960px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.telas .wrap,.plan .wrap,.priv .wrap,.doar .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.hero .top{grid-template-columns:minmax(0,1fr)}.lane,.axis{grid-template-columns:44px minmax(0,1fr)}.lane .nm span{display:none}.trk .bar{font-size:12px;padding:0 7px}}
+@media(max-width:600px){.grid4,.ok{grid-template-columns:minmax(0,1fr)}.pix{grid-template-columns:minmax(0,1fr);justify-items:start}.phone{width:236px}.nav nav a:not(.cta){display:none}}
+@media(prefers-reduced-motion:no-preference){.trk .bar{animation:cresce .9s ease-out both}@keyframes cresce{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-biografia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-estudo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11M21.5 9v5"/></symbol>
+  <symbol id="i-trabalho" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 12.5h17"/></symbol>
+  <symbol id="i-viagem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5L4 11l1.5-1.5 7 .5 4-4c1-1 2.5-1.3 3-.8s.2 2-.8 3l-4 4 .5 7L13.7 20.7 11 14z"/><path d="M6.5 17.5l-2 2"/></symbol>
+  <symbol id="i-filme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11" rx="2"/><path d="M3.5 9l15.6-4.2.6 2.2L4.1 11.2"/><path d="M8 5.9l2 3.1M13 4.6l2 3.1"/></symbol>
+  <symbol id="i-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
+  <symbol id="i-musica" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-marco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+  <symbol id="i-android" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.65-.38l-1.86 3.22a11.4 11.4 0 0 0-9.86 0L5.21 5.92a.38.38 0 0 0-.65.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></symbol>
+  <symbol id="logo" viewBox="112 112 288 288"><mask id="sym" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><circle cx="292" cy="152" r="34" fill="#000"/><circle cx="232" cy="256" r="34" fill="#000"/><circle cx="282" cy="360" r="34" fill="#000"/></mask><path d="M344 152H196a52 52 0 0 0 0 104h120a52 52 0 0 1 0 104H168" fill="none" stroke="currentColor" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" mask="url(#sym)"/><circle cx="292" cy="152" r="26" fill="#1E88E5"/><circle cx="232" cy="256" r="26" fill="#E53935"/><circle cx="282" cy="360" r="26" fill="#8E24AA"/></symbol>
+ </defs>
+</svg>
+
+<header class="nav">
+ <div class="wrap">
+  <a class="marca" href="#topo" aria-label="SpellYou, início"><svg><use href="#logo"/></svg><span>Spell<b>You</b></span></a>
+  <nav aria-label="Seções">
+   <a href="#recursos">Recursos</a>
+   <a href="#privacidade">Privacidade</a>
+   <a href="#perguntas">Perguntas</a>
+   <a href="#apoie">Apoie</a>
+   <a class="cta" href="#baixar">Baixar</a>
+  </nav>
+ </div>
+</header>
+
+<main id="topo">
+<section class="band hero">
+ <div class="wrap">
+  <div class="top">
+   <h1>A sua vida inteira numa linha do tempo, em camadas.</h1>
+   <div>
+    <p class="lead">Onde você morou, o que estudou, onde trabalhou, os filmes e shows que marcaram. O SpellYou junta tudo, com fotos, vídeos e áudios, e guarda só no seu aparelho.</p>
+    <span class="android"><svg><use href="#i-android"/></svg>Versão atual somente para Android</span>
+    <div class="btns">
+     <a class="btn pri" href="#baixar"><svg><use href="#i-android"/></svg>Baixar para Android</a>
+     <a class="btn sec" href="#recursos">Ver como funciona</a>
+    </div>
+   </div>
+  </div>
+
+  <figure class="faixas" aria-label="Exemplo da visão em faixas: uma faixa por camada ao longo dos anos">
+   <div class="fx-head"><span><b>Visão em faixas</b> · uma faixa por camada, anos da esquerda para a direita</span><span>linha vermelha = hoje</span></div>
+   <div id="lanes"></div>
+   <div class="axis"><div></div><div class="ticks" id="ticks"></div></div>
+   <figcaption class="amostra">Exemplo com uma vida fictícia.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="band" id="recursos">
+ <div class="wrap">
+  <h2>Cada lembrança vira um evento. Cada evento, uma camada.</h2>
+  <div class="grid4">
+   <div class="rec"><svg style="background:var(--bio)"><use href="#i-biografia"/></svg><h3>Momentos e períodos</h3><p>Data de início e, se quiser, de fim. Períodos mostram a duração calculada, como “18 anos e 2 meses”.</p></div>
+   <div class="rec"><svg style="background:var(--fil)"><use href="#i-filme"/></svg><h3>Camadas suas</h3><p>Biografia, Filme, Show, Viagem, Trabalho ou qualquer outra que você criar, com a cor que preferir. Ligue e desligue para filtrar.</p></div>
+   <div class="rec"><svg style="background:var(--sho)"><use href="#i-musica"/></svg><h3>Fotos, vídeos e áudios</h3><p>Anexe da galeria, tire uma foto ou grave um áudio no próprio app, junto com um relato em texto.</p></div>
+   <div class="rec"><svg style="background:var(--ind)"><use href="#i-marco"/></svg><h3>Busca e backup</h3><p>Ache qualquer palavra nos títulos e relatos. Gere um backup em .zip e restaure quando trocar de celular.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band telas">
+ <div class="wrap">
+  <div>
+   <h2>Duas formas de ver a sua história</h2>
+   <ul>
+    <li><b>Linha do tempo:</b> lista por ano, de cima para baixo, com pontos para momentos e barras para períodos.</li>
+    <li><b>Faixas:</b> uma faixa por camada lado a lado, com zoom de décadas até meses, para ver o que aconteceu ao mesmo tempo.</li>
+    <li><b>Detalhe do evento:</b> o relato, as fotos, os vídeos e os áudios daquele momento.</li>
+   </ul>
+   <p class="nota" style="margin-top:16px">Telas com dados de exemplo.</p>
+  </div>
+  <div class="phones">
+   <div class="phone" aria-label="Tela da linha do tempo">
+    <div class="sb"><span>9:41</span><span>● ● ▮</span></div>
+    <div class="ab"><span>SpellYou</span><span style="font-size:14px">⌕ ⋮</span></div>
+    <div class="chips" id="chips"></div>
+    <div id="lista"></div>
+   </div>
+   <div class="phone" aria-label="Tela de detalhe do evento">
+    <div class="sb"><span>9:41</span><span>● ● ▮</span></div>
+    <div class="ab"><span style="font-size:15px">← Evento</span><span style="font-size:14px">✎</span></div>
+    <div class="det">
+     <span class="tag" style="background:var(--via)">VIAGEM</span>
+     <h4>Caminho Inca até Machu Picchu</h4>
+     <div class="dt">12/05/2023 → 18/05/2023 · 7 dias</div>
+     <p>Quatro dias de trilha com a turma da faculdade. Choveu no segundo dia e a gente chegou na Porta do Sol com o nascer do sol.</p>
+     <div class="fotos"><span style="background:linear-gradient(160deg,#9CCC65,#33691E)"></span><span style="background:linear-gradient(160deg,#90CAF9,#5D6D7E)"></span><span style="background:linear-gradient(160deg,#FFCC80,#BF360C)"></span><span style="background:linear-gradient(160deg,#B0BEC5,#455A64)"></span><span style="background:linear-gradient(160deg,#A5D6A7,#1B5E20)"></span><span style="background:linear-gradient(160deg,#CE93D8,#4A148C)"></span></div>
+     <div class="audio"><b></b><div class="wave" id="wave"></div><span style="font-size:10px">0:42</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band plan">
+ <div class="wrap">
+  <div>
+   <h2>Já anota a sua vida numa planilha? Traga ela.</h2>
+   <p>Importe um arquivo CSV com data de início, data de fim, evento e tipo. As camadas são criadas automaticamente a partir da coluna TIPO. O separador pode ser ponto e vírgula, vírgula ou tabulação, e as datas vão no formato dia/mês/ano.</p>
+  </div>
+<pre><span class="h">DATAINICIO;DATA FIM;EVENTO;TIPO</span>
+03/04/1990;;Nascimento em Recife;BIOGRAFIA
+03/04/1990;15/01/2008;Recife - PE;BIOGRAFIA
+01/02/2009;20/12/2013;Graduação;ESTUDO
+14/03/2016;;Show da banda favorita;SHOW
+12/05/2023;18/05/2023;Caminho Inca;VIAGEM</pre>
+ </div>
+</section>
+
+<section class="band priv" id="privacidade">
+ <div class="wrap">
+  <div>
+   <h2>Privado de verdade</h2>
+   <p>A sua história é sua. O SpellYou funciona sem internet e não tem servidor para receber os seus dados. Leia a <a href="privacidade.html">política de privacidade completa</a>.</p>
+  </div>
+  <div class="ok">
+   <div><b>Sem cadastro</b><span>Não pede login, e-mail nem conta.</span></div>
+   <div><b>Só no seu aparelho</b><span>Eventos e mídias ficam na pasta privada do app.</span></div>
+   <div><b>Sem anúncios</b><span>Nada de propaganda, rastreamento ou análise de uso.</span></div>
+   <div><b>Backup na sua mão</b><span>Você gera o .zip e decide onde guardar: Drive, e-mail ou pasta.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band doar" id="apoie">
+ <div class="wrap">
+  <div>
+   <h2>Apoie o SpellYou</h2>
+   <p>O app é gratuito, sem anúncios e sem venda de dados. As doações ajudam a pagar a hospedagem do site, as contas nas lojas de aplicativos e o tempo para chegar ao iPhone. Qualquer valor ajuda.</p>
+  </div>
+  <div class="pix">
+   <div id="qr" aria-label="QR code do Pix"></div>
+   <div>
+    <h3>Doe por Pix</h3>
+    <p style="margin:0">Aponte a câmera do app do seu banco para o QR code, ou copie o código e use o Pix copia e cola. Você escolhe o valor.</p>
+    <div class="chave" id="pix-chave"></div>
+    <button class="btn" id="copiar" type="button">Copiar código Pix</button>
+    <p id="pix-vazio" hidden>A chave Pix ainda não foi configurada.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band faq" id="perguntas">
+ <div class="wrap">
+  <h2 style="margin-bottom:20px">Perguntas frequentes</h2>
+  <details open><summary>Tem versão para iPhone?</summary><p>Ainda não. A versão atual (1.1) é somente para Android. A versão para iPhone e iPad está nos planos e será anunciada aqui.</p></details>
+  <details><summary>Preciso de internet?</summary><p>Não. Tudo funciona offline, porque os dados ficam no seu aparelho.</p></details>
+  <details><summary>E se eu trocar de celular?</summary><p>Use o menu ⋮ &gt; Backup e restauração para gerar um arquivo .zip com eventos, camadas e mídias. No celular novo, restaure o arquivo. Dá para mesclar com o que já existe ou substituir tudo.</p></details>
+  <details><summary>Quanto custa?</summary><p>Nada. O app é gratuito e sem anúncios. Se quiser ajudar, veja a seção <a href="#apoie">Apoie</a>.</p></details>
+  <details><summary>Posso criar as minhas próprias camadas?</summary><p>Sim. Crie, renomeie, troque a cor, oculte ou exclua camadas. Toque no chip para ligar e desligar, ou segure para ver só aquela camada.</p></details>
+ </div>
+</section>
+
+<section class="band final" id="baixar">
+ <div class="wrap">
+  <div>
+   <h2>Comece pelo dia em que você nasceu</h2>
+   <p>Disponível para Android na Google Play. Ainda não há versão para iPhone.</p>
+  </div>
+  <div class="btns">
+   <a class="btn pri" style="background:#fff;color:#1B1F3B;border-color:#fff" href="https://play.google.com/store/apps/details?id=com.spellyou.app"><svg><use href="#i-android"/></svg>Baixar na Google Play</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:32px">
+ <div class="wrap">
+  <div>
+   <a class="marca" href="#topo"><svg><use href="#logo"/></svg><span>Spell<b>You</b></span></a>
+   <p style="margin-top:8px">© 2026 SpellYou · Feito em Belo Horizonte</p>
+  </div>
+  <div>
+   <p><a href="privacidade.html">Política de privacidade</a></p>
+   <p>Contato: andrepidnerboucinhas@gmail.com</p>
+  </div>
+ </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+/* ===== Configure aqui os dados do Pix ===== */
+const PIX = {
+  chave: "",          // ex.: e-mail, celular (+5531...), CPF ou chave aleatória
+  nome: "",           // nome do recebedor, até 25 letras, sem acentos
+  cidade: "",         // cidade do recebedor, até 15 letras, sem acentos
+  mensagem: "Apoio ao SpellYou"
+};
+
+const C = {bio:"#1E88E5",fil:"#E53935",sho:"#8E24AA",est:"#00897B",tra:"#6D4C41",via:"#F4511E"};
+const INI = 1988, FIM = 2027.5;
+const pos = y => ((y - INI) / (FIM - INI) * 100).toFixed(2) + "%";
+const lanes = [
+ {n:"Biografia", i:"biografia", c:C.bio, bars:[[1990.25,2008.04,"Recife"],[2008.1,2019.6,"Belo Horizonte"],[2019.7,2021.9,"Lisboa"],[2022,2026.94,"Belo Horizonte"]], pts:[[1990.25,"Nascimento"]]},
+ {n:"Estudo", i:"estudo", c:C.est, bars:[[1996.1,2007.9,"Escola"],[2009.1,2013.95,"Graduação"],[2019.7,2021.6,"Mestrado"]], pts:[]},
+ {n:"Trabalho", i:"trabalho", c:C.tra, bars:[[2012.6,2013.95,"Estágio"],[2014.2,2019.5,"Analista"],[2022.1,2026.94,"Consultoria"]], pts:[]},
+ {n:"Viagem", i:"viagem", c:C.via, bars:[], pts:[[2006.5,"Fernando de Noronha"],[2011.1,"Chile"],[2016.8,"Japão"],[2020.3,"Marrocos"],[2023.37,"Machu Picchu"],[2025.6,"Patagônia"]]},
+ {n:"Filme", i:"filme", c:C.fil, bars:[], pts:[[1997.9,"Primeiro filme no cinema"],[2001.3,""],[2004.8,""],[2010.2,""],[2014.9,""],[2018.4,""],[2021.2,""],[2024.1,""],[2026.5,""]]},
+ {n:"Show", i:"show", c:C.sho, bars:[], pts:[[2003.6,"Primeiro show"],[2009.8,""],[2012.2,""],[2016.2,""],[2019.1,""],[2023.9,""],[2026.2,""]]}
+];
+const hoje = (() => {const d = new Date(); return d.getFullYear() + d.getMonth() / 12 + d.getDate() / 365;})();
+document.getElementById("lanes").innerHTML = lanes.map(l => `
+ <div class="lane"><div class="nm" style="color:${l.c}"><svg><use href="#i-${l.i}"/></svg><span>${l.n}</span></div>
+ <div class="trk">${l.bars.map(b => `<div class="bar" title="${b[2]}" style="left:${pos(b[0])};width:calc(${pos(b[1])} - ${pos(b[0])} - 2px);background:${l.c}">${b[2]}</div>`).join("")}
+ ${l.pts.map(p => `<span class="pt" title="${p[1]}" style="left:${pos(p[0])};background:${l.c}"></span>`).join("")}
+ <span class="hoje" style="left:${pos(Math.min(hoje, FIM))}"></span></div></div>`).join("");
+
+const ticks = document.getElementById("ticks");
+const drawTicks = () => {
+  const passo = ticks.clientWidth < 520 ? 10 : 5;
+  let h = "";
+  for (let y = 1990; y <= 2025; y += passo) h += `<span style="left:${pos(y)}">${y}</span>`;
+  ticks.innerHTML = h;
+};
+const roTicks = new ResizeObserver(drawTicks); roTicks.observe(ticks);
+
+/* telas do celular */
+const camadas = [["BIOGRAFIA",C.bio,4],["VIAGEM",C.via,6],["FILME",C.fil,9],["SHOW",C.sho,7]];
+document.getElementById("chips").innerHTML = camadas.map(c => `<span class="chip" style="border-color:${c[1]};background:${c[1]}22">● ${c[0]} (${c[2]})</span>`).join("");
+const eventos = [
+ ["2023",[["12/05/2023 → 18/05/2023 · 7 dias","Caminho Inca até Machu Picchu","VIAGEM",C.via,1],["09/11/2023","Show no estádio, pista","SHOW",C.sho,0]]],
+ ["2024",[["21/02/2024","Filme que me fez chorar","FILME",C.fil,0]]],
+ ["2025",[["03/08/2025 → 17/08/2025 · 15 dias","Patagônia de carro","VIAGEM",C.via,1]]]
+];
+document.getElementById("lista").innerHTML = eventos.map(([a, evs]) => `<div class="yr">${a}</div>` + evs.map(e => `
+ <div class="ev"><i class="${e[4] ? "per" : ""}" style="background:${e[3]}"></i><div><small><span>${e[0]}</span><em style="color:${e[3]}">${e[2]}</em></small>${e[1]}</div></div>`).join("")).join("");
+document.getElementById("wave").innerHTML = Array.from({length:28}, (_, k) => `<i style="height:${20 + Math.round(Math.abs(Math.sin(k * 1.7)) * 80)}%"></i>`).join("");
+
+/* Pix: monta o BR Code (padrão EMV do Banco Central) e o QR code */
+const campo = (id, v) => id + String(v.length).padStart(2, "0") + v;
+const crc16 = s => {
+  let c = 0xFFFF;
+  for (let i = 0; i < s.length; i++) {
+    c ^= s.charCodeAt(i) << 8;
+    for (let j = 0; j < 8; j++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF;
+  }
+  return c.toString(16).toUpperCase().padStart(4, "0");
+};
+const limpa = (s, n) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9 ]/g, "").toUpperCase().slice(0, n);
+const brcode = p => {
+  const conta = campo("00", "br.gov.bcb.pix") + campo("01", p.chave.trim()) + (p.mensagem ? campo("02", p.mensagem.slice(0, 40)) : "");
+  const s = campo("00", "01") + campo("26", conta) + campo("52", "0000") + campo("53", "986") + campo("58", "BR") +
+            campo("59", limpa(p.nome, 25)) + campo("60", limpa(p.cidade, 15)) + campo("62", campo("05", "***")) + "6304";
+  return s + crc16(s);
+};
+const qrBox = document.getElementById("qr"), btn = document.getElementById("copiar");
+if (PIX.chave && PIX.nome && PIX.cidade) {
+  const codigo = brcode(PIX);
+  document.getElementById("pix-chave").textContent = "Chave: " + PIX.chave;
+  try { new QRCode(qrBox, {text: codigo, width: 160, height: 160, correctLevel: QRCode.CorrectLevel.M}); }
+  catch (e) { qrBox.textContent = "QR indisponível"; }
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(codigo); btn.textContent = "Código copiado"; }
+    catch (e) { btn.textContent = "Não deu para copiar"; }
+    setTimeout(() => btn.textContent = "Copiar código Pix", 2500);
+  });
+} else {
+  btn.hidden = true;
+  document.getElementById("pix-vazio").hidden = false;
+  qrBox.innerHTML = '<svg viewBox="0 0 24 24" width="64" height="64" style="color:#9FA8DA"><use href="#logo"/></svg>';
+}
+}
+</script>
+</body>
+</html>
